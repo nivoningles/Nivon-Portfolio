@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portfólio</title>
+    
+    <style>
+        /* zerando margens pra nao bugar o layout */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #222;
+        }
+
+        /* menu fixo em cima */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: #333;
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 18px;
+        }
+
+        nav a:hover {
+            color: #4CAF50; /* cor verde quando passa o mouse */
+        }
+
+        /* espaco pra nao ficar atras do menu e dar altura na pagina */
+        section {
+            padding-top: 80px; 
+            padding-bottom: 50px;
+            min-height: 100vh;
+            width: 80%;
+            margin: 0 auto;
+            border-bottom: 1px solid #ccc;
+        }
+
+        h1, h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        p, li {
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        /* arrumando o formulario de contato */
+        form {
+            display: flex;
+            flex-direction: column;
+            max-width: 500px;
+        }
+
+        input, textarea {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #999;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#sobre">Sobre mim</a>
+        <a href="#formacao">Formação</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#contato">Contato</a>
+    </nav>
+
+    <section id="sobre">
+        <h1>Sobre mim</h1>
+        <p>Olá! Meu nome é Nivon Ingles dos Santos. Moro em Cork, na Irlanda, e estudo Análise e Desenvolvimento de Sistemas.</p>
+        <p>Gosto muito da área de tecnologia e programação. Meu foco agora é aprender cada vez mais e no futuro fazer um Mestrado em Análise de Dados aqui na Irlanda.</p>
+    </section>
+
+    <section id="formacao">
+        <h2>Formação</h2>
+        <ul>
+            <li><strong>Faculdade:</strong> Análise e Desenvolvimento de Sistemas (Cursando)</li>
+            <li><strong>Idiomas:</strong> Português e Inglês (Intermediário)</li>
+            <li><strong>Cursos extras:</strong> Linux Essentials e Introduction to Cybersecurity</li>
+        </ul>
+    </section>
+
+    <section id="portfolio">
+        <h2>Portfólio</h2>
+        <p>Tenho experiência prática e venho estudando as seguintes tecnologias:</p>
+        <ul>
+            <li><strong>Linguagens:</strong> Python e Java</li>
+            <li><strong>Banco de Dados:</strong> SQL e SQL Server (experiência profissional)</li>
+            <li><strong>Experiência:</strong> Assistente de Suporte e Implementação de Sistemas na Gmobil (2025)</li>
+        </ul>
+        <p>Meus códigos e projetos da faculdade estão sendo postados no meu GitHub.</p>
+    </section>
+
+    <section id="contato">
+        <h2>Contato</h2>
+        <p>Me mande uma mensagem:</p>
+        
+        <form id="formContato">
+            <input type="text" id="nome" placeholder="Digite seu nome">
+            <input type="email" id="email" placeholder="Digite seu e-mail">
+            <textarea id="mensagem" placeholder="Sua mensagem..." rows="5"></textarea>
+            <button type="submit">Enviar</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>Site desenvolvido por Nivon - 2026</p>
+    </footer>
+
+    <script>
+        let formulario = document.getElementById('formContato');
+
+        formulario.addEventListener('submit', function(evento) {
+            // evita de recarregar a pagina do nada
+            evento.preventDefault();
+
+            let nome = document.getElementById('nome').value;
+            let email = document.getElementById('email').value;
+            let msg = document.getElementById('mensagem').value;
+
+            // valida se os campos tao vazios
+            if (nome == '' || email == '' || msg == '') {
+                alert('Preencha todos os campos!');
+                return;
+            }
+
+            // validacao bem simples do email
+            if (email.indexOf('@') == -1) {
+                alert('Coloque um email válido com @');
+                return;
+            }
+
+            // se deu tudo certo, mostra a msg
+            alert('Mensagem enviada com sucesso!');
+            
+            // limpa os inputs dps de enviar
+            formulario.reset();
+        });
+    </script>
+</body>
+</html>
